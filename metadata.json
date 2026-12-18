@@ -1,0 +1,6 @@
+{
+  "name": "eufr4ncsec.com – Personal Cybersecurity Lab & Research Log",
+  "description": "Dark personal cybersecurity site for a researcher in training at eufr4ncsec.com with interactive posting fields for lab writeups and code snippets, plus browser-local HTTP header, SHA/JWT, CIDR, and hardening checklist tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

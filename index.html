@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>eufr4ncsec – Personal Cybersecurity Lab &amp; Notes</title>
+    <meta
+      name="description"
+      content="eufr4ncsec.com is a dark personal cybersecurity lab for a researcher in training—post writeups, code snippets, and run HTTP header, JWT, and CIDR tools locally."
+    />
+    <meta
+      name="keywords"
+      content="eufr4ncsec, eufr4ncsec.com, cybersecurity researcher in training, CTF notes, lab writeups, HTTP headers auditor, JWT decoder, SHA-256 hash generator, CIDR calculator"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="eufr4ncsec" />
+    <meta name="theme-color" content="#070B09" />
+
+    <!-- OpenGraph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="eufr4ncsec.com" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="eufr4ncsec – Personal Cybersecurity Lab &amp; Notes" />
+    <meta
+      property="og:description"
+      content="eufr4ncsec.com is a dark personal cybersecurity lab for a researcher in training—post writeups, code snippets, and run HTTP header, JWT, and CIDR tools locally."
+    />
+    <meta property="og:image" content="/src/assets/images/hero_hacker_desk_1797635446185.jpg" />
+    <meta property="og:image:alt" content="Dark dual-monitor cybersecurity workstation running green terminal logs and network topology graphs." />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="eufr4ncsec – Personal Cybersecurity Lab &amp; Notes" />
+    <meta
+      property="twitter:description"
+      content="eufr4ncsec.com is a dark personal cybersecurity lab for a researcher in training—post writeups, code snippets, and run HTTP header, JWT, and CIDR tools locally."
+    />
+    <meta name="twitter:image" content="/src/assets/images/hero_hacker_desk_1797635446185.jpg" />
+
+    <!-- Canonical placeholder updated dynamically at runtime -->
+    <link rel="canonical" id="canonical-link" href="https://eufr4ncsec.com/" />
+
+    <!-- Typography: Plus Jakarta Sans (display), Manrope (body), IBM Plex Mono (tabular code/metrics) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "eufr4ncsec.com",
+            "url": "https://eufr4ncsec.com",
+            "description": "Personal cybersecurity lab, research log, code snippets, and local browser utilities."
+          },
+          {
+            "@type": "WebApplication",
+            "name": "eufr4ncsec.com Security Workbench",
+            "url": "https://eufr4ncsec.com/#tools",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "All",
+            "description": "Free, browser-local cybersecurity workbench for HTTP security header auditing, SHA-256 hashing, JWT decoding, CIDR subnet planning, and hardening checklists.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "HTTP response security headers auditor with hardened config export",
+              "Local SHA-256, SHA-384, and SHA-512 hash generator via Web Crypto API",
+              "Client-side JWT decoder and claim expiration inspector",
+              "IPv4 CIDR and subnet range planner",
+              "Persistent security hardening checklist with Markdown export"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Do the eufr4ncsec.com tools send my tokens, hashes, or headers to a server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Every calculation in the eufr4ncsec.com workbench—SHA-256 hashing via the Web Crypto API, JWT claim decoding, HTTP header auditing, and CIDR subnet math—runs entirely inside your browser with zero network transmission."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which HTTP security headers matter most for production web apps?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start with Strict-Transport-Security (HSTS), Content-Security-Policy (CSP), X-Content-Type-Options set to nosniff, Referrer-Policy, Permissions-Policy, and frame protections via CSP frame-ancestors or X-Frame-Options. Adding Cross-Origin-Opener-Policy isolates browsing contexts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is zero-trust access different from a traditional VPN?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A traditional VPN grants broad network-level trust after a single login. Zero-trust verifies every individual request using identity, device posture, and least-privilege rules before allowing access to a specific app or service."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What should I check first when hardening a personal server or side project?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Disable password SSH logins in favor of key-based authentication, enable automatic security updates and a strict firewall, enforce HTTPS with HSTS, separate secrets out of Git repositories, and verify backups can actually be restored."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#070B09] text-[#E6F2EA] antialiased selection:bg-[#22C55E]/25 selection:text-[#E6F2EA]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

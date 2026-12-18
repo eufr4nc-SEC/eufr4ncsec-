@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #070b09;
+  --color-surface: #0d1410;
+  --color-surface-elevated: #111a15;
+  --color-ink: #e6f2ea;
+  --color-ink-secondary: #b6c9bc;
+  --color-ink-muted: #8ea696;
+  --color-line: #1d2c23;
+  --color-line-strong: #2b4033;
+  --color-accent: #22c55e;
+  --color-accent-bright: #4ade80;
+  --color-accent-hover: #16a34a;
+  --color-accent-ink: #041108;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-bright);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle CRT scanlines overlay for dark hacker lab ambiance */
+.crt-grid {
+  background-image:
+    linear-gradient(rgba(34, 197, 94, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 197, 94, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.terminal-glow {
+  box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.08), 0 18px 50px -24px rgba(34, 197, 94, 0.25);
+}
+
+.lab-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Bold Hacker Glitch Wordmark */
+.glitch-brand {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #e6f2ea;
+  text-shadow: 0 0 22px rgba(74, 222, 128, 0.3);
+}
+
+.glitch-brand::before,
+.glitch-brand::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: transparent;
+}
+
+.glitch-brand::before {
+  color: #4ade80;
+  opacity: 0.9;
+  transform: translate(-2px, 0);
+  clip-path: inset(0 0 100% 0);
+  animation: glitch-slice-top 3.2s infinite linear alternate-reverse;
+}
+
+.glitch-brand::after {
+  color: #2dd4bf;
+  opacity: 0.85;
+  transform: translate(2px, 0);
+  clip-path: inset(100% 0 0 0);
+  animation: glitch-slice-bottom 2.7s infinite linear alternate-reverse;
+}
+
+.glitch-brand:hover::before,
+.glitch-brand:hover::after {
+  animation-duration: 0.6s;
+}
+
+@keyframes glitch-slice-top {
+  0%, 74%, 100% {
+    clip-path: inset(0 0 100% 0);
+    transform: translate(0, 0);
+  }
+  77% {
+    clip-path: inset(12% 0 56% 0);
+    transform: translate(-4px, -1px);
+  }
+  81% {
+    clip-path: inset(46% 0 22% 0);
+    transform: translate(4px, 0);
+  }
+  86% {
+    clip-path: inset(6% 0 74% 0);
+    transform: translate(-3px, 1px);
+  }
+  91% {
+    clip-path: inset(66% 0 6% 0);
+    transform: translate(3px, -1px);
+  }
+}
+
+@keyframes glitch-slice-bottom {
+  0%, 68%, 100% {
+    clip-path: inset(100% 0 0 0);
+    transform: translate(0, 0);
+  }
+  72% {
+    clip-path: inset(56% 0 12% 0);
+    transform: translate(4px, 1px);
+  }
+  77% {
+    clip-path: inset(20% 0 50% 0);
+    transform: translate(-4px, 0);
+  }
+  83% {
+    clip-path: inset(70% 0 8% 0);
+    transform: translate(3px, -1px);
+  }
+  88% {
+    clip-path: inset(28% 0 40% 0);
+    transform: translate(-3px, 1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .glitch-brand::before,
+  .glitch-brand::after {
+    animation: none;
+    display: none;
+  }
+  .lab-card:hover {
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
